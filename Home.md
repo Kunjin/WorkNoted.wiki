@@ -2,7 +2,7 @@
 
 https://zh.wikipedia.org/wiki/%E8%99%9A%E6%8B%9F%E5%B1%80%E5%9F%9F%E7%BD%91
 
-</br>實體層（physical layer）
+實體層（physical layer）
 直接以交換機上的埠做為劃分VLAN的基礎。
 這個方式的優點是簡單與直觀，因此，運用這種設定VLAN的情況十分普遍。但因為是實體層的設定，所以比較適合在規模不大的組織。
 
