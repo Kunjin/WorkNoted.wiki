@@ -53,7 +53,13 @@ ovs-vsctl --HELP詳細說明
 * 建立虛擬橋接器後，可透過指令連結至外部，如以下網址。
 http://openvswitch.org/support/config-cookbooks/port-tunneling/
 
-## 目前LIBVIRT架構
+## 目前vagrant-libvirt架構
+![Libvirt](Libvirt)
+透過eth0 取得內網ip後，才可上網，但須耗費大量static ip。
+而libvirt本身自行建立一個內網(virbr1)，可供vagrant管理下的kvm image在此區網下運作
+
+## 預計虛網架構
+透過目前兩台主機皆安裝OPEN VSWITCH，並使用其架設交換器，將vagrant-libvirt的區網橋接至open vswitch建立的虛擬交換器，然後再透過open vswitch的功能，連接至另一台host，串起兩邊kvm的區網。
 
 
 NAME SPACE 在REDHAT中應用，必須透過OPEN STACK所提供的框架，還有vSwitch的版本不可低於2.6.32-343.el6.x86_64，才可順利實作。
