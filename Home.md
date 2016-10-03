@@ -62,6 +62,7 @@ http://openvswitch.org/support/config-cookbooks/port-tunneling/
 透過目前兩台主機皆安裝OPEN VSWITCH，並使用其架設交換器，將vagrant-libvirt的區網橋接至open vswitch建立的虛擬交換器，然後再透過open vswitch的功能，連接至另一台host，串起兩邊kvm的區網。
 
 
+## 以下尚未完成
 NAME SPACE 在REDHAT中應用，必須透過OPEN STACK所提供的框架，還有vSwitch的版本不可低於2.6.32-343.el6.x86_64，才可順利實作。
 
 Red Hat Enterprise Linux OpenStack Platform includes a custom Red Hat Enterprise Linux kernel that supports the use of network namespaces. This kernel must be installed on nodes that will handle OpenStack networking traffic. Additionally the Open vSwitch plug-in will not work with kernels with versions lower than 2.6.32-343.el6.x86_64.
