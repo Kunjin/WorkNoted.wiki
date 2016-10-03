@@ -21,6 +21,41 @@ https://zh.wikipedia.org/wiki/IEEE_802.1Q
 
 802.1Q 允許多個網橋(Bridge)在資訊不被外洩的情況下公開的共用同一個實體網路，最大的用處是在乙太網路框架(Frame)的表頭上加上一個標記(Tag)，用來分辨來自不同VLAN的封包。
 
+## 架網設備比較
+http://giboss.pixnet.net/blog/post/26798642-hub(%E9%9B%86%E7%B7%9A%E5%99%A8)%E3%80%81bridge(%E6%A9%8B%E6%8E%A5%E5%99%A8)%E3%80%81switch(%E4%BA%A4%E6%8F%9B%E5%99%A8)%E8%88%87rou
+
+Bridge是一個用來連接不同的網路區段(segment)的設備，例如﹐可以用一個 bridge 來連接兩個 Ethernet。
+P.S：雖然Bridge被用來分割網路，但是它們並不會隔離廣播或多點傳播的封包。
+
+Switch 的作用是在區域網路中，將網路作連接的動作。Switch 有一個table，記錄著每一台電腦的MAC 位址。
+
+## Tool Comparison
+### LINUX 內建
+1. 內建IP TOOL
+用以提供建立虛擬網卡。
+相關COMMAND：
+IP LINK (CENTOS7) = VCONFIG (CENTOS6)
+IP ADDRESS(CENTOS7) = IFCONFIG(CENTOS6) 
+
+2. 內建BR TOOL
+用以建立虛擬橋接器
+相關COMMAND：
+BRCTL --HELP詳細說明
+
+* 建立的VLAN，重開機後資料全部重置，需將資料自行創建至/etc/sysconfig/network-script/才可永久保存。
+* HOST內建立的BR，無法連結至外部HOST。
+
+### OPEN VSWITCH
+用以建立虛擬交換機。
+相關COMMAND：
+ovs-vsctl --HELP詳細說明
+
+* 建立虛擬橋接器後，可透過指令連結至外部，如以下網址。
+http://openvswitch.org/support/config-cookbooks/port-tunneling/
+
+## 目前LIBVIRT架構
+
+
 NAME SPACE 在REDHAT中應用，必須透過OPEN STACK所提供的框架，還有vSwitch的版本不可低於2.6.32-343.el6.x86_64，才可順利實作。
 
 Red Hat Enterprise Linux OpenStack Platform includes a custom Red Hat Enterprise Linux kernel that supports the use of network namespaces. This kernel must be installed on nodes that will handle OpenStack networking traffic. Additionally the Open vSwitch plug-in will not work with kernels with versions lower than 2.6.32-343.el6.x86_64.
