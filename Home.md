@@ -24,18 +24,19 @@ https://zh.wikipedia.org/wiki/IEEE_802.1Q
 ## 架網設備比較
 http://giboss.pixnet.net/blog/post/26798642-hub(%E9%9B%86%E7%B7%9A%E5%99%A8)%E3%80%81bridge(%E6%A9%8B%E6%8E%A5%E5%99%A8)%E3%80%81switch(%E4%BA%A4%E6%8F%9B%E5%99%A8)%E8%88%87rou
 
-Bridge是一個用來連接不同的網路區段(segment)的設備，例如﹐可以用一個 bridge 來連接兩個 Ethernet。
-P.S：雖然Bridge被用來分割網路，但是它們並不會隔離廣播或多點傳播的封包。
+1. Bridge是一個用來連接不同的網路區段(segment)的設備，例如﹐可以用一個 bridge 來連接兩個 Ethernet。
+P.S：雖然Bridge被用來分割網路，但是它們並不會隔離廣播或多點傳播的封包，會有Broadcast Storm的問題。
 
-Switch 的作用是在區域網路中，將網路作連接的動作。Switch 有一個table，記錄著每一台電腦的MAC 位址。
+2. Switch 的作用是在區域網路中，將網路作連接的動作。Switch 有一個table，記錄著每一台電腦的MAC 位址。
 
 ## Tool Comparison
 ### LINUX 內建
 1. 內建IP TOOL
 用以提供建立虛擬網卡。
+
 相關COMMAND：
-IP LINK (CENTOS7) = VCONFIG (CENTOS6)
-IP ADDRESS(CENTOS7) = IFCONFIG(CENTOS6) 
+* IP LINK (CENTOS7) = VCONFIG (CENTOS6)
+* IP ADDRESS(CENTOS7) = IFCONFIG(CENTOS6) 
 
 2. 內建BR TOOL
 用以建立虛擬橋接器
@@ -55,7 +56,8 @@ http://openvswitch.org/support/config-cookbooks/port-tunneling/
 
 ## 目前vagrant-libvirt架構
 透過eth0 取得內網ip後，才可上網，但須耗費大量static ip。
-而libvirt本身自行建立一個內網(virbr1)，可供vagrant管理下的kvm image在此區網下運作
+而libvirt本身自行建立一個內網(virbr1)，可供vagrant管理下的kvm image在此區網下運作。
+但無法使用該網段連結至其他host。
 
 ## 預計虛網架構
 透過目前兩台主機皆安裝OPEN VSWITCH，並使用其架設交換器，將vagrant-libvirt的區網橋接至open vswitch建立的虛擬交換器，然後再透過open vswitch的功能，連接至另一台host，串起兩邊kvm的區網。
