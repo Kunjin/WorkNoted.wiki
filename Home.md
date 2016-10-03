@@ -54,7 +54,6 @@ ovs-vsctl --HELP詳細說明
 http://openvswitch.org/support/config-cookbooks/port-tunneling/
 
 ## 目前vagrant-libvirt架構
-![Libvirt](Libvirt)
 透過eth0 取得內網ip後，才可上網，但須耗費大量static ip。
 而libvirt本身自行建立一個內網(virbr1)，可供vagrant管理下的kvm image在此區網下運作
 
